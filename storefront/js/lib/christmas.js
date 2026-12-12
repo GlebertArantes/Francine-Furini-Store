@@ -37,7 +37,7 @@ export function installChristmas({ win = window, doc = document } = {}) {
       el("h2", { id: "ff-christmas-title" }, "Feliz Natal"),
       el("p", { id: "ff-christmas-message" }, "Que seu fim de ano seja cheio de encanto."),
       el("button", { type: "button", class: "ff-christmas-enter" }, "Entrar na loja"));
-    gift.append(el("img", { class: "ff-christmas-bow", src: "./assets/christmas/gift.svg", alt: "", width: "660", height: "640" }), card);
+    gift.append(el("img", { class: "ff-christmas-bow", src: "./assets/christmas/gift-real.webp", alt: "", width: "1000", height: "1000" }), card);
     dialog.append(el("div", { class: "ff-christmas-ribbon ff-christmas-ribbon-h", "aria-hidden": "true" }),
       el("div", { class: "ff-christmas-ribbon ff-christmas-ribbon-v", "aria-hidden": "true" }), gift,
       el("button", { type: "button", class: "ff-christmas-close", "aria-label": "Fechar mensagem de Natal" }, "×"));
