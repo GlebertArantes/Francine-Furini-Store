@@ -1,8 +1,17 @@
 /* Natal Francine: vermelho, verde e dourado com arte realista. */
-.ff-christmas .hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 50% 0,#fffdf9 5%,#ece1d1 80%); }
-.ff-christmas .hero::before, .ff-christmas .hero::after { content: ''; position: absolute; top: -1rem; width: clamp(110px,23vw,300px); height: 160px; pointer-events: none; z-index: -1; background: url('../assets/christmas/sprig-real.webp') center/contain no-repeat; }
-.ff-christmas .hero::before { left: -1rem; }
-.ff-christmas .hero::after { right: -1rem; transform: scaleX(-1); }
+/* Cenário decorativo: a árvore permanece visível ao lado do texto e abaixo dele no celular. */
+.ff-christmas .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 620px; padding-block: 5rem; display: flex; align-items: center; text-align: left; background: linear-gradient(90deg,#f4dfc4 0%,#f4dfc4 39%,#f4dfc400 74%), url('../assets/christmas/scene-real.webp') right center / auto 100% no-repeat, #f4dfc4; }
+.ff-christmas .hero .wrap { position: relative; z-index: 1; }
+.ff-christmas .hero h1, .ff-christmas .hero p { max-width: min(55%,34rem); margin-inline: 0; }
+.ff-christmas .hero h1 { color: #4b1820; }
+.ff-christmas .hero p { color: #59242a; }
+.ff-christmas .hero .btn { background: #961528; border-color: #961528; color: #fffdf9; }
+.ff-christmas .hero .btn:hover { background: #6e0c1d; }
+@media (max-width: 47.99rem) {
+  .ff-christmas .hero { display: block; min-height: 0; padding-block: 2.75rem 340px; text-align: center; background: #f4dfc4; }
+  .ff-christmas .hero::before { content: ''; position: absolute; inset: auto 0 0; height: 320px; pointer-events: none; background: linear-gradient(#f4dfc4 0%,#f4dfc400 20%), url('../assets/christmas/scene-real.webp') right bottom / auto 100% no-repeat; }
+  .ff-christmas .hero h1, .ff-christmas .hero p { max-width: 34rem; margin-inline: auto; }
+}
 .hero .ff-christmas-greeting { color: #8d1422; font: italic 500 clamp(2.3rem,6vw,4rem)/1.1 var(--serif); margin: 0 auto 1.2rem; }
 .ff-christmas-opening { --ribbon: 5rem; position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow-x: hidden; overflow-y: auto; background: transparent; color: #510a16; }
 .ff-christmas-opening::backdrop { background: rgba(13,32,23,.68); backdrop-filter: blur(2px); }
