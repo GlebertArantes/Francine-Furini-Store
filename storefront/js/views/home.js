@@ -3,6 +3,7 @@ import { filterProducts, facets, featuredProducts } from "../lib/catalog.js";
 import { productCard, loadingGrid, stateBlock } from "./common.js";
 import { vipInviteSection } from "./contact.js";
 import { howToBuySection } from "./how-to-buy.js";
+import { christmasActive } from "../lib/christmas.js";
 
 export function homeView(ctx, query) {
   const root = h("div", {});
@@ -35,6 +36,7 @@ export function homeView(ctx, query) {
 
     if (!filtered) {
       parts.push(h("section", { class: "hero" }, h("div", { class: "wrap" },
+        christmasActive() ? h("p", { class: "ff-christmas-greeting" }, "Feliz Natal") : null,
         h("p", { class: "eyebrow" }, ctx.settings.store_name || "Francine Furini Store"),
         h("h1", {}, "Seu estilo. Sua essência."),
         h("p", {}, "Moda feminina para mulheres que expressam sua personalidade em cada detalhe."),
@@ -85,3 +87,4 @@ export function homeView(ctx, query) {
   }
   return root;
 }
+

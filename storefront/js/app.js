@@ -13,6 +13,7 @@ import { BRAND, wordmarkContent, wordmarkClass } from "./lib/brand.js";
 import { icon } from "./lib/icons.js";
 import { floatingContactView } from "./views/contact.js";
 import { legalView } from "./views/legal.js";
+import { installChristmas } from "./lib/christmas.js";
 
 const appEl = document.getElementById("app");
 const ORDER_KEY = "francine-furini-store:last-order";
@@ -88,6 +89,7 @@ function boot() {
     shell.main.focus({ preventScroll: true });
   }
   render();
+  installChristmas();
   ctx.load().catch(() => {});
 }
 
@@ -140,3 +142,4 @@ function buildShell(ctx) {
 }
 
 boot();
+
