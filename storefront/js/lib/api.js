@@ -14,14 +14,31 @@ export function resolveConfig(cfg = {}) {
   };
 }
 
-export function createApi(config, fetchFn = fetch) {
+export function createApi(config, fetchFn = fetch, { timeoutMs = 15000 } = {}) {
   const { supabaseUrl, key } = config;
   const headers = { apikey: key, accept: "application/json" };
 
   async function get(path) {
-    const res = await fetchFn(`${supabaseUrl}/rest/v1/${path}`, { headers });
-    if (!res.ok) throw new Error(`api_${res.status}`);
-    return res.json();
+    const controller = new AbortController();
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error("api_timeout"));
+        controller.abort();
+      }, timeoutMs);
+    });
+    try {
+      return await Promise.race([
+        deadline,
+        (async () => {
+          const res = await fetchFn(`${supabaseUrl}/rest/v1/${path}`, { headers, signal: controller.signal });
+          if (!res.ok) throw new Error(`api_${res.status}`);
+          return await res.json();
+        })(),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   const imageUrl = (storagePath) =>
@@ -58,3 +75,4 @@ export function normalizeProduct(row) {
     images: [...(row.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order),
   };
 }
+
