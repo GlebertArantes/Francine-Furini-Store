@@ -25,19 +25,22 @@ export function installChristmas({ win = window, doc = document } = {}) {
     dialog.className = "ff-christmas-opening";
     dialog.setAttribute("aria-labelledby", "ff-christmas-title");
     dialog.setAttribute("aria-describedby", "ff-christmas-message");
-    // Só conteúdo fixo da campanha. Nenhum dado do catálogo entra em innerHTML.
-    dialog.innerHTML = `<div class="ff-christmas-ribbon ff-christmas-ribbon-h" aria-hidden="true"></div>
-      <div class="ff-christmas-ribbon ff-christmas-ribbon-v" aria-hidden="true"></div>
-      <div class="ff-christmas-gift">
-        <img class="ff-christmas-bow" src="./assets/christmas/gift.svg" alt="" width="660" height="640">
-        <div class="ff-christmas-card">
-          <p class="ff-christmas-brand">Francine Furini Store</p>
-          <h2 id="ff-christmas-title">Feliz Natal</h2>
-          <p id="ff-christmas-message">Que seu fim de ano seja<br>cheio de encanto.</p>
-          <button type="button" class="ff-christmas-enter">Entrar na loja</button>
-        </div>
-      </div>
-      <button type="button" class="ff-christmas-close" aria-label="Fechar mensagem de Natal">×</button>`;
+    const el = (tag, attrs = {}, text) => {
+      const node = doc.createElement(tag);
+      Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const gift = el("div", { class: "ff-christmas-gift" });
+    const card = el("div", { class: "ff-christmas-card" });
+    card.append(el("p", { class: "ff-christmas-brand" }, "Francine Furini Store"),
+      el("h2", { id: "ff-christmas-title" }, "Feliz Natal"),
+      el("p", { id: "ff-christmas-message" }, "Que seu fim de ano seja cheio de encanto."),
+      el("button", { type: "button", class: "ff-christmas-enter" }, "Entrar na loja"));
+    gift.append(el("img", { class: "ff-christmas-bow", src: "./assets/christmas/gift.svg", alt: "", width: "660", height: "640" }), card);
+    dialog.append(el("div", { class: "ff-christmas-ribbon ff-christmas-ribbon-h", "aria-hidden": "true" }),
+      el("div", { class: "ff-christmas-ribbon ff-christmas-ribbon-v", "aria-hidden": "true" }), gift,
+      el("button", { type: "button", class: "ff-christmas-close", "aria-label": "Fechar mensagem de Natal" }, "×"));
     dialog.querySelectorAll("button").forEach(button => button.addEventListener("click", close));
     dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
     dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
