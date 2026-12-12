@@ -1,0 +1,32 @@
+/* Natal Francine: creme, nude, chocolate e champanhe da identidade da loja. */
+.ff-christmas .hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 50% 0,#fffdf9 5%,#ece1d1 80%); }
+.ff-christmas .hero::before, .ff-christmas .hero::after { content: ''; position: absolute; top: -2.4rem; width: clamp(90px,19vw,240px); height: 160px; pointer-events: none; z-index: -1; background: url('../assets/christmas/sprig.svg') center/contain no-repeat; }
+.ff-christmas .hero::before { left: -1rem; }
+.ff-christmas .hero::after { right: -1rem; transform: scaleX(-1); }
+.hero .ff-christmas-greeting { color: var(--brown); font: italic 500 clamp(2.3rem,6vw,4rem)/1.1 var(--serif); margin: 0 auto 1.2rem; }
+.ff-christmas-opening { --ribbon: 5rem; position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow-x: hidden; overflow-y: auto; background: transparent; color: #3a2a20; }
+.ff-christmas-opening::backdrop { background: rgba(44,29,21,.64); backdrop-filter: blur(2px); }
+.ff-christmas-ribbon { position: absolute; pointer-events: none; background: linear-gradient(180deg,#3a2a20,#986d53 12%,#734335 35%,#4b3025 75%,#a87e5c 96%,#3a2a20); border-block: 2px solid #c5a475; box-shadow: 0 8px 25px #24170f66; }
+.ff-christmas-ribbon-h { top: calc(39% - var(--ribbon)/2); width: 100%; height: var(--ribbon); }
+.ff-christmas-ribbon-v { top: 0; bottom: 0; left: calc(72% - var(--ribbon)/2); width: var(--ribbon); background: linear-gradient(90deg,#3a2a20,#986d53 12%,#734335 35%,#4b3025 75%,#a87e5c 96%,#3a2a20); border: 0; border-inline: 2px solid #c5a475; }
+.ff-christmas-gift { position: absolute; top: calc(39% - 205px); left: calc(72% - 268px); width: 528px; height: 512px; }
+.ff-christmas-bow { display: block; width: 100%; height: auto; pointer-events: none; }
+.ff-christmas-card { position: absolute; top: 53.5%; left: 25%; width: 51.5%; text-align: center; }
+.ff-christmas-brand { font: 500 .64rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .4rem; }
+.ff-christmas-card h2 { color: #734335; font: italic 500 3.6rem/1.05 var(--serif); margin: 0 0 .5rem; letter-spacing: -.04em; }
+.ff-christmas-card p:not(.ff-christmas-brand) { margin: 0 0 .85rem; font: italic 1.15rem/1.3 var(--serif); }
+.ff-christmas-enter { min-height: 44px; padding: .6rem 1.2rem; border: 1px solid #b69463; border-radius: 30px; background: #734335; color: #fffdf9; font: 500 .875rem var(--sans); cursor: pointer; }
+.ff-christmas-close { position: fixed; top: max(1rem,env(safe-area-inset-top)); right: max(1rem,env(safe-area-inset-right)); width: 44px; height: 44px; border: 1px solid #d2c3ae; border-radius: 50%; background: #3a2a20; color: #faf6f0; font: 300 1.8rem var(--sans); cursor: pointer; }
+.ff-christmas-opening button:focus-visible { outline: 3px solid #faf6f0; outline-offset: 4px; box-shadow: 0 0 0 6px #734335; }
+@media (max-width: 68rem), (max-height: 640px) {
+  .ff-christmas-opening { --ribbon: 3.5rem; }
+  .ff-christmas-gift { --size: min(112vw,480px,85svh); width: var(--size); height: calc(var(--size)*640/660); left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  .ff-christmas-ribbon-h { top: calc(50% - min(112vw,480px,85svh)*.097 - var(--ribbon)/2); }
+  .ff-christmas-ribbon-v { left: calc(50% - var(--ribbon)/2); }
+  .ff-christmas-card h2 { font-size: clamp(1.8rem,10vw,3.3rem); }
+  .ff-christmas-brand { font-size: clamp(.52rem,2vw,.64rem); letter-spacing: .06em; }
+  .ff-christmas-card p:not(.ff-christmas-brand) { font-size: clamp(.875rem,3.7vw,1.05rem); margin-bottom: .6rem; }
+  .ff-christmas-enter { padding: .4rem .8rem; font-size: .8rem; }
+}
+@media (max-height: 480px) { .ff-christmas-gift { --size: min(100vw,470px); top: 0; transform: translateX(-50%); } .ff-christmas-card h2 { font-size: 2.8rem; } }
+@media (prefers-reduced-motion: no-preference) { .ff-christmas-gift { animation: ff-christmas-reveal .5s ease both; } @keyframes ff-christmas-reveal { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } } }
