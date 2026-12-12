@@ -26,3 +26,6 @@ yarn-error.log*
 # Gerado a partir do ambiente (valores públicos)
 storefront/config.js
 admin/config.js
+
+# Pacote local para upload manual (gerado a partir de storefront/)
+/francine-natal.zip
