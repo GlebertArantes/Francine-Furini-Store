@@ -4,7 +4,7 @@
 .ff-christmas .hero::before { left: -1rem; }
 .ff-christmas .hero::after { right: -1rem; transform: scaleX(-1); }
 .hero .ff-christmas-greeting { color: var(--brown); font: italic 500 clamp(2.3rem,6vw,4rem)/1.1 var(--serif); margin: 0 auto 1.2rem; }
-.ff-christmas-opening { --ribbon: 5rem; position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; background: transparent; color: #3a2a20; }
+.ff-christmas-opening { --ribbon: 5rem; position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow-x: hidden; overflow-y: auto; background: transparent; color: #3a2a20; }
 .ff-christmas-opening::backdrop { background: rgba(44,29,21,.64); backdrop-filter: blur(2px); }
 .ff-christmas-ribbon { position: absolute; pointer-events: none; background: linear-gradient(180deg,#3a2a20,#986d53 12%,#734335 35%,#4b3025 75%,#a87e5c 96%,#3a2a20); border-block: 2px solid #c5a475; box-shadow: 0 8px 25px #24170f66; }
 .ff-christmas-ribbon-h { top: calc(39% - var(--ribbon)/2); width: 100%; height: var(--ribbon); }
