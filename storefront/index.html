@@ -33,9 +33,16 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Ir para o conteúdo</a>
-  <div id="app"></div>
+  <div id="app">
+    <main id="store-startup" class="wrap state" role="status" aria-live="polite">
+      <h1 id="store-startup-title">Carregando a loja…</h1>
+      <p id="store-startup-message">Estamos preparando a vitrine da Francine para você.</p>
+      <button id="store-startup-retry" class="btn hidden" type="button" hidden>Tentar novamente</button>
+    </main>
+  </div>
   <noscript><p style="padding:2rem;text-align:center">Ative o JavaScript para navegar pela loja.</p></noscript>
   <script src="./config.js"></script>
+  <script src="./js/startup.js"></script>
   <script type="module" src="./js/app.js"></script>
   <script type="module" src="./js/natal.js"></script>
 </body>
