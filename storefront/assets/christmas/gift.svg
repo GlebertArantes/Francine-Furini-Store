@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="640" viewBox="0 0 660 640">
+  <defs>
+    <linearGradient id="velvet" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#3a2a20"/><stop offset=".3" stop-color="#9b6c53"/><stop offset=".48" stop-color="#734335"/><stop offset=".7" stop-color="#482d23"/><stop offset="1" stop-color="#93664d"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#f2dfb7"/><stop offset=".45" stop-color="#b38c56"/><stop offset="1" stop-color="#e8d6af"/></linearGradient>
+    <radialGradient id="paper"><stop stop-color="#fffdf9"/><stop offset=".8" stop-color="#faf0df"/><stop offset="1" stop-color="#d2c3ae"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#26170f" flood-opacity=".35"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M292 238C262 300 222 372 178 439l73-14 37 53c39-88 61-157 70-233z" fill="url(#velvet)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M350 238c25 87 53 155 108 236l12-67 69 5c-68-77-108-137-131-193z" fill="url(#velvet)" stroke="url(#edge)" stroke-width="2"/>
+    <circle cx="335" cy="457" r="172" fill="url(#edge)"/>
+    <circle cx="335" cy="457" r="165" fill="url(#paper)" stroke="#9d7852" stroke-width="1"/>
+    <circle cx="335" cy="457" r="155" fill="none" stroke="#bd9a68" stroke-width="1"/>
+    <path d="M323 252C243 214 64 209 59 116 54 33 246 62 287 119c29 39 43 83 49 124z" fill="url(#velvet)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M346 251c80-34 252-35 259-129 6-84-176-70-221-10-31 41-44 91-48 134z" fill="url(#velvet)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M313 241C230 172 136 105 75 104c45-29 157-18 197 31 21 28 33 66 41 106z" fill="#37241c" opacity=".55"/>
+    <path d="M357 242c77-70 172-122 231-129-42-26-148-9-184 39-20 27-34 58-47 90z" fill="#37241c" opacity=".55"/>
+    <path d="M284 213q51-25 102 0l-2 61q-51 21-98 0z" fill="url(#velvet)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M307 211q-14 32 0 69M366 211q14 32 0 69" fill="none" stroke="#c6a17e" stroke-opacity=".4" stroke-width="2"/>
+  </g>
+</svg>
