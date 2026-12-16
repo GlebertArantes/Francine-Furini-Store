@@ -25,9 +25,10 @@ test("convite VIP usa o convite aprovado e é distinto do atendimento individual
  assert.match(textOf(view),/entre no GRUPO VIP/);assert.equal(findAll(view,e=>e.tag==="svg").length,3);
  assert.ok(!/cupom|desconto|sorteio|somente hoje/i.test(textOf(view)));
 });
-test("convite visível na home antes da coleção; busca e categoria continuam focadas nos resultados",async()=>{
+test("convite discreto no fim da home; busca e categoria continuam focadas nos resultados",async()=>{
  const ctx={load:async()=>{},settings:{},products:[],categories:[]};
  const all=homeView(ctx,new URLSearchParams());await flush();
  assert.equal(findAll(all,e=>e.getAttribute("aria-labelledby")==="vip-invite-title").length,1);
+ assert.equal(all.children.at(-1).getAttribute("aria-labelledby"),"vip-invite-title");
  for(const query of ["q=camisa","cat=camisas"]){const filtered=homeView(ctx,new URLSearchParams(query));await flush();assert.equal(findAll(filtered,e=>e.getAttribute("aria-labelledby")==="vip-invite-title").length,0);}
 });

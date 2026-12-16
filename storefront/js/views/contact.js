@@ -34,13 +34,9 @@ export function vipInviteSection() {
     h("div", { class: "vip-invite-panel" },
       h("div", { class: "vip-invite-emblem", "aria-hidden": "true" }, icon("whatsapp"), h("span", { class: "vip-invite-lock" }, icon("lock"))),
       h("div", { class: "vip-invite-copy" },
-        h("p", { class: "vip-invite-eyebrow" }, "UM CONVITE DA FRAN"),
-        h("h2", { id: "vip-invite-title" }, "As novidades da Fran, direto no seu WhatsApp."),
-        h("p", {}, "Entre no nosso grupo VIP para acompanhar os lançamentos e as peças que chegam à loja."),
-        h("ul", { class: "vip-invite-benefits", "aria-label": "No grupo VIP" },
-          h("li", {}, "Novidades da loja"), h("li", {}, "Lançamentos"), h("li", {}, "Mais perto da Fran"))),
+        h("h2", { id: "vip-invite-title" }, "Grupo VIP da Fran"),
+        h("p", {}, "Receba as novidades e os lançamentos pelo WhatsApp.")),
       h("div", { class: "vip-invite-action" },
         h("a", { class: "vip-invite-button", href: VIP_GROUP_URL, target: "_blank", rel: "noopener noreferrer" },
-          icon("lock"), "entre no GRUPO VIP", h("span", { "aria-hidden": "true" }, "↗"), h("span", { class: "sr-only" }, " (abre em nova aba)")),
-        h("small", {}, "Toque para abrir o convite no WhatsApp."))));
+          icon("lock"), "entre no GRUPO VIP", h("span", { "aria-hidden": "true" }, "↗"), h("span", { class: "sr-only" }, " (abre em nova aba)")))));
 }

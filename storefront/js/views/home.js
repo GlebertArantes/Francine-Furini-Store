@@ -43,7 +43,6 @@ export function homeView(ctx, query) {
         h("a", { class: "btn", href: "#catalogo" , onclick: (e) => { e.preventDefault(); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); } }, "Ver coleção"))));
     }
 
-    if (!filtered) parts.push(vipInviteSection());
 
     const body = h("div", { class: "wrap section", id: "catalogo" });
     if (categories.length) {
@@ -83,6 +82,7 @@ export function homeView(ctx, query) {
     }
     parts.push(body);
     if (!filtered) parts.push(h("div", { class: "wrap" }, howToBuySection()));
+    if (!filtered) parts.push(vipInviteSection());
     root.replaceChildren(...parts);
   }
   return root;
