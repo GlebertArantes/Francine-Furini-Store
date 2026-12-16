@@ -4,7 +4,7 @@
  * COMO DESATIVAR: apague a linha <script type="module" src="./js/natal.js"></script> do index.html
  * (e, por limpeza, a linha <link rel="stylesheet" href="./css/natal.css">).
  * Cores reaproveitadas do site: vinho #961528/#6e0c1d e #8d1422 (christmas.css), dourado #d0ab55/#b69463,
- * verde #174f3d (grupo VIP), creme #f7f1e8 (tema), marrom/creme das variáveis de styles.css.
+ * creme #f7f1e8 (tema), marrom/creme das variáveis de styles.css.
  * Animações só com transform/opacity; partículas desligadas no celular e com movimento reduzido.
  */
 body.tema-natal {
@@ -31,25 +31,12 @@ body.tema-natal .natal-topbar [hidden], body.tema-natal .natal-empty [hidden] { 
 @media (max-width: 22.5rem) { .tema-natal .natal-topbar p { font-size: .625rem; letter-spacing: .02em; padding-inline: .75rem; } }
 
 /* 2. Divisores entre as seções. */
-.tema-natal .natal-divider { display: flex; justify-content: center; padding: 1.75rem var(--gutter) 1.5rem; color: var(--natal-ouro-suave); }
-.tema-natal .natal-divider svg { width: min(260px, 72vw); height: auto; display: block; }
+.tema-natal .natal-divider { display: flex; justify-content: center; padding: 1.25rem var(--gutter); pointer-events: none; }
+.tema-natal .natal-divider img { display: block; width: min(220px,52vw); height: 88px; object-fit: contain; }
 .tema-natal .section-head.natal-replaced { display: none; }
 
-/* 3. Grupo VIP: filete dourado interno, ramo e estrelas discretas. */
-.tema-natal .vip-invite-panel { border-color: #2f6a55; }
-.tema-natal .vip-invite-panel::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(208,171,85,.55); border-radius: calc(1rem - 5px); pointer-events: none; }
-.tema-natal .vip-invite-copy, .tema-natal .vip-invite-action { position: relative; z-index: 1; }
-.tema-natal .vip-invite-emblem { z-index: 1; }
-.tema-natal .natal-vip-estrelas { position: absolute; inset: 0; color: var(--natal-ouro); opacity: .28; pointer-events: none; }
-.tema-natal .natal-vip-estrelas svg { display: block; width: 100%; height: 100%; }
-.tema-natal .natal-vip-ramo { position: absolute; top: -8px; right: -6px; width: 180px; color: var(--natal-ouro); opacity: .6; pointer-events: none; }
-.tema-natal .natal-vip-ramo svg { display: block; width: 100%; height: auto; }
-.tema-natal .vip-invite-copy > .natal-vip-selo { display: inline-block; margin: 0 0 .7rem; padding: .3rem .7rem; background: var(--natal-vinho); color: var(--natal-creme); border: 1px solid var(--natal-ouro); border-radius: 999px; font-size: .625rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.2; }
-@media (max-width: 39.99rem) {
-  .tema-natal .natal-vip-ramo { width: 120px; top: -14px; right: -14px; opacity: .45; }
-  .tema-natal .vip-invite-copy > .natal-vip-selo { margin-bottom: .55rem; }
-  .tema-natal .vip-invite-eyebrow { margin-bottom: 1rem; }
-}
+/* 3. Convite VIP discreto: usa o cartão creme permanente, sem enfeites sobre o texto. */
+.tema-natal .vip-invite-panel { border-color: var(--natal-ouro-suave); }
 
 /* 4. Coleção: título natalino, cards com filete dourado e selo "Natal". */
 .tema-natal .natal-collection-head { text-align: center; margin: 0 auto 1.75rem; max-width: 40rem; }
@@ -61,8 +48,8 @@ body.tema-natal .natal-topbar [hidden], body.tema-natal .natal-empty [hidden] { 
 .tema-natal .pcard:hover::before { opacity: 1; }
 .tema-natal .natal-badge { position: absolute; top: .55rem; right: .55rem; z-index: 1; padding: .3rem .5rem; background: var(--natal-vinho); color: var(--natal-creme); border: 1px solid rgba(208,171,85,.7); font: 600 .625rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; pointer-events: none; }
 .tema-natal .natal-empty { max-width: 34rem; margin: 0 auto; padding: 2.75rem 1.5rem; background: var(--paper); border: 1px solid rgba(182,148,99,.6); border-radius: 1rem; box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px rgba(208,171,85,.35); }
-.tema-natal .natal-empty-icon { display: block; width: 64px; height: 64px; margin: 0 auto 1rem; color: var(--natal-vinho-vivo); }
-.tema-natal .natal-empty-icon svg { width: 100%; height: 100%; }
+.tema-natal .natal-empty-icon { width: 180px; max-width: 100%; margin: 0 auto 1rem; }
+.tema-natal .natal-empty-icon img { width: 100%; height: 80px; object-fit: contain; }
 .tema-natal .natal-empty h2 { color: var(--natal-vinho-texto); font-style: italic; }
 .tema-natal .natal-empty p { margin: 0 auto; max-width: 28rem; }
 .tema-natal .natal-empty-btn { margin-top: 1.5rem; background: var(--natal-vinho-vivo); border-color: var(--natal-vinho-vivo); color: #fffdf9; }
