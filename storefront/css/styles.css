@@ -289,7 +289,7 @@ body { overflow-x: hidden; }
 .vip-invite { display: flex; justify-content: flex-end; margin-block: 2rem 0; }
 .vip-invite-panel { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: .6rem 1rem; width: min(100%,28rem); padding: 1.25rem; background: var(--paper); color: var(--brown); border: 1px solid var(--line); border-radius: .75rem; }
 .vip-invite-emblem { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--nude); border-radius: 50%; background: var(--cream); color: var(--brown); }
-.vip-invite-emblem > .ico { width: 23px; height: 23px; }
+.vip-invite-emblem > .ico { width: 23px; height: 23px; color: #16894b; }
 .vip-invite-lock { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--sand); color: var(--brown); }
 .vip-invite-lock .ico { width: 11px; height: 11px; }
 .vip-invite h2 { margin: 0; font: 500 1.375rem/1.2 var(--serif); color: var(--choc); }
