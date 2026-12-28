@@ -12,7 +12,8 @@
  * aqui é o MESMO link que a loja já mostra (botão "Fale com a Fran" ou rodapé).
  * O popup e o hero de Natal continuam em css/christmas.css + js/lib/christmas.js.
  */
-export const NATAL_FIM = Date.parse("2027-01-07T00:00:00-03:00");
+// Termina quando começa o tema de Ano Novo (js/ano-novo.js).
+export const NATAL_FIM = Date.parse("2026-12-30T00:00:00-03:00");
 export const temaNatalAtivo = (now = Date.now()) => +now < NATAL_FIM;
 
 export const TEXTOS = {

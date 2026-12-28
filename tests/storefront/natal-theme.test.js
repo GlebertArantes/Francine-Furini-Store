@@ -6,9 +6,9 @@ import { temaNatalAtivo, NATAL_FIM, TEXTOS } from "../../storefront/js/natal.js"
 const css = readFileSync(new URL("../../storefront/css/natal.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../../storefront/index.html", import.meta.url), "utf8");
 
-test("tema de Natal fica ativo até 06/01 inclusive (meia-noite de Brasília) e depois se desliga", () => {
+test("tema de Natal fica ativo até 29/12 inclusive (meia-noite de Brasília) e dá lugar ao Ano Novo", () => {
   assert.equal(temaNatalAtivo(new Date("2026-12-12T12:00:00-03:00")), true);
-  assert.equal(temaNatalAtivo(new Date("2027-01-06T23:59:59-03:00")), true);
+  assert.equal(temaNatalAtivo(new Date("2026-12-29T23:59:59-03:00")), true);
   assert.equal(temaNatalAtivo(NATAL_FIM), false);
 });
 

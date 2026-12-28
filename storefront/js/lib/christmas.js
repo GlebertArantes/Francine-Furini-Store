@@ -3,11 +3,14 @@ export const CHRISTMAS_START = Date.parse("2026-12-01T00:00:00-03:00");
 export const CHRISTMAS_END = Date.parse("2026-12-26T00:00:00-03:00");
 export const christmasActive = (now = Date.now()) => +now >= CHRISTMAS_START && +now < CHRISTMAS_END;
 
-export function christmasHomeEligible(location, now = Date.now()) {
-  if (!christmasActive(now) || !/^\/(?:index\.html)?$/.test(location.pathname)) return false;
+/** Home sem peça, busca, filtro ou outra tela aberta; aceita só parâmetros de origem de anúncio. */
+export function homeLimpa(location) {
+  if (!/^\/(?:index\.html)?$/.test(location.pathname)) return false;
   if (!["", "#", "#/"].includes(location.hash)) return false;
   return [...new URLSearchParams(location.search).keys()].every(key => /^(utm_[\w]+|fbclid|gclid|igshid)$/i.test(key));
 }
+
+export const christmasHomeEligible = (location, now = Date.now()) => christmasActive(now) && homeLimpa(location);
 
 export function installChristmas({ win = window, doc = document } = {}) {
   let dialog = null;
