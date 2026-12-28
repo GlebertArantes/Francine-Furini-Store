@@ -1,0 +1,100 @@
+/*
+ * TEMA DE ANO NOVO — Francine Furini Store. Branco, champanhe e dourado, com arte realista.
+ * Tudo aqui vale só com body.tema-ano-novo, classe aplicada (e retirada) por js/ano-novo.js.
+ * Animações só com transform/opacity; bolhas desligadas no celular e com movimento reduzido.
+ */
+body.tema-ano-novo {
+  --an-ouro: #c9a24f;
+  --an-ouro-suave: #b69463;
+  --an-ouro-texto: #7a5522;
+  --an-champanhe: #ead3ae;
+  --an-marfim: #fffaf1;
+  --an-metal: linear-gradient(100deg, #d9b871, #f6e7c1 28%, #e3c688 52%, #f9eed2 76%, #d3b068);
+}
+
+/* 1. Faixa do topo em dourado metálico. */
+.tema-ano-novo .an-faixa { background: var(--an-metal); color: var(--choc); border-bottom: 1px solid var(--an-ouro-suave); }
+.tema-ano-novo .an-faixa p { margin: 0 auto; max-width: var(--max); min-height: 2.25rem; padding: .35rem var(--gutter); display: flex; align-items: center; justify-content: center; gap: 1rem; font-size: .75rem; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.tema-ano-novo .an-faixa a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding-block: .3rem; }
+.tema-ano-novo .an-faixa a:focus-visible { outline: 2px solid var(--choc); outline-offset: 2px; }
+@media (max-width: 30rem) { .tema-ano-novo .an-faixa p { font-size: .6875rem; letter-spacing: .03em; gap: .75rem; } }
+
+/* 2. Capa: texto à esquerda e cenário à direita; no celular, cenário abaixo do texto. */
+.tema-ano-novo .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 620px; padding-block: 5rem; display: flex; align-items: center; text-align: left; background: linear-gradient(90deg, #e8d1b9 0%, #e8d1b9 30%, #e8d1b900 62%), url('../assets/ano-novo/cenario.v1.webp') right center / cover no-repeat, #e8d1b9; }
+.tema-ano-novo .hero .wrap { position: relative; z-index: 1; }
+.tema-ano-novo .hero h1, .tema-ano-novo .hero p { max-width: min(55%, 34rem); margin-inline: 0; }
+.tema-ano-novo .hero p { color: #5d3a2a; }
+.tema-ano-novo .hero .an-saudacao { margin: 0 0 1.2rem; color: var(--an-ouro-texto); font: italic 500 clamp(2.4rem, 6vw, 4.2rem)/1.05 var(--serif); }
+@media (max-width: 47.99rem) {
+  .tema-ano-novo .hero { display: block; min-height: 0; padding-block: 2.5rem 370px; text-align: center; background: #e8d1b9; }
+  .tema-ano-novo .hero::before { content: ''; position: absolute; inset: auto 0 0; height: 350px; pointer-events: none; background: linear-gradient(#e8d1b9 0%, #e8d1b900 22%), url('../assets/ano-novo/cenario.v1.webp') right bottom / auto 100% no-repeat; }
+  .tema-ano-novo .hero h1, .tema-ano-novo .hero p { max-width: 34rem; margin-inline: auto; }
+}
+
+/* Bolhas de champanhe subindo devagar. */
+.tema-ano-novo .an-bolhas { display: none; }
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .tema-ano-novo .an-bolhas { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .tema-ano-novo .an-bolhas i { position: absolute; bottom: -14px; left: var(--x); width: var(--s, 7px); height: var(--s, 7px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffdf4, #f3dca4 45%, #c9a24f80 75%, #c9a24f00); opacity: 0; animation: an-subir var(--d, 15s) linear var(--t, 0s) infinite; }
+  .tema-ano-novo .an-bolhas i:nth-child(1) { --x: 5%; --t: -3s; }
+  .tema-ano-novo .an-bolhas i:nth-child(2) { --x: 13%; --d: 19s; --t: -11s; --s: 5px; }
+  .tema-ano-novo .an-bolhas i:nth-child(3) { --x: 21%; --d: 13s; --t: -6s; --s: 9px; }
+  .tema-ano-novo .an-bolhas i:nth-child(4) { --x: 29%; --d: 17s; --t: -14s; --s: 5px; }
+  .tema-ano-novo .an-bolhas i:nth-child(5) { --x: 36%; --d: 21s; --t: -2s; }
+  .tema-ano-novo .an-bolhas i:nth-child(6) { --x: 44%; --d: 16s; --t: -9s; --s: 10px; }
+  .tema-ano-novo .an-bolhas i:nth-child(7) { --x: 51%; --d: 14s; --t: -12s; --s: 6px; }
+  .tema-ano-novo .an-bolhas i:nth-child(8) { --x: 58%; --d: 18s; --t: -5s; }
+  .tema-ano-novo .an-bolhas i:nth-child(9) { --x: 66%; --d: 20s; --t: -16s; --s: 5px; }
+  .tema-ano-novo .an-bolhas i:nth-child(10) { --x: 75%; --d: 15s; --t: -7s; --s: 8px; }
+  .tema-ano-novo .an-bolhas i:nth-child(11) { --x: 85%; --d: 17s; --t: -10s; --s: 6px; }
+  .tema-ano-novo .an-bolhas i:nth-child(12) { --x: 94%; --d: 19s; --t: -1s; }
+}
+@keyframes an-subir {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: .85; }
+  50% { transform: translate3d(12px, -340px, 0); opacity: .7; }
+  100% { transform: translate3d(-8px, -680px, 0); opacity: 0; }
+}
+
+/* 3. Divisor: medalhão com as flores entre dois filetes dourados. */
+.tema-ano-novo .an-divisor { display: flex; align-items: center; justify-content: center; gap: 1.25rem; max-width: 34rem; margin: 0 auto; padding: 2rem var(--gutter); }
+.tema-ano-novo .an-divisor::before, .tema-ano-novo .an-divisor::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--an-ouro)); }
+.tema-ano-novo .an-divisor::after { transform: scaleX(-1); }
+.tema-ano-novo .an-divisor img { width: 92px; height: 92px; border-radius: 50%; padding: 4px; background: var(--an-metal); box-shadow: 0 8px 20px -10px #7a552299; }
+
+/* 4. Coleção. */
+.tema-ano-novo .an-trocado { display: none; }
+.tema-ano-novo .an-colecao { text-align: center; margin: 0 auto 1.75rem; max-width: 40rem; }
+.tema-ano-novo .an-colecao h2 { color: var(--an-ouro-texto); font: italic 500 clamp(2rem, 6vw, 3rem)/1.1 var(--serif); }
+.tema-ano-novo .an-colecao p { margin: .6rem 0 0; color: var(--brown); font-size: .9375rem; }
+.tema-ano-novo .pcard { border-color: #c9a24f99; box-shadow: 0 8px 20px -16px #7a552299; }
+.tema-ano-novo .pcard:hover { border-color: var(--an-ouro); box-shadow: 0 14px 28px -18px #7a5522cc; }
+.tema-ano-novo .an-vazio-botao { margin-top: 1.5rem; }
+
+/* 5. Como comprar e rodapé. */
+.tema-ano-novo .steps li::before { background: var(--an-metal); border-color: var(--an-ouro-suave); color: var(--choc); font-weight: 600; }
+.tema-ano-novo .site-footer { border-top: 1px solid var(--an-ouro); }
+.tema-ano-novo .an-rodape { margin: 0 0 1.5rem; color: var(--an-ouro-texto); font: italic 500 1.375rem/1.3 var(--serif); }
+
+/* 6. Abertura da home: cartão de festa. */
+.tema-ano-novo .an-abertura { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 1rem; border: 0; overflow: auto; background: transparent; color: var(--choc); }
+.tema-ano-novo .an-abertura[open] { display: grid; grid-template-columns: minmax(0, 1fr); align-items: safe center; justify-items: center; }
+.tema-ano-novo .an-abertura::backdrop { background: rgba(42, 28, 18, .72); backdrop-filter: blur(3px); }
+.tema-ano-novo .an-cartao { position: relative; width: min(100%, 25rem); padding: 5px; border-radius: 1.25rem; background: var(--an-metal); box-shadow: 0 30px 70px -20px #1c110a; }
+.tema-ano-novo .an-cartao > img { display: block; width: 100%; height: min(46svh, 22rem); object-fit: cover; object-position: 50% 60%; border-radius: 1rem 1rem 0 0; }
+.tema-ano-novo .an-cartao-texto { padding: 1.4rem 1.25rem 1.6rem; text-align: center; background: var(--an-marfim); border-radius: 0 0 1rem 1rem; }
+.tema-ano-novo .an-cartao-marca { margin: 0 0 .5rem; font: 500 .6875rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--brown); }
+.tema-ano-novo .an-cartao h2 { color: var(--an-ouro-texto); font: italic 500 clamp(2.4rem, 11vw, 3.1rem)/1.05 var(--serif); }
+.tema-ano-novo .an-cartao #an-abertura-texto { margin: .6rem auto 1.2rem; max-width: 18rem; font: italic 1.125rem/1.35 var(--serif); }
+.tema-ano-novo .an-entrar { min-height: 46px; padding: .6rem 1.8rem; border: 1px solid var(--an-ouro-suave); border-radius: 30px; background: var(--choc); color: var(--an-marfim); font: 500 .875rem var(--sans); cursor: pointer; }
+.tema-ano-novo .an-fechar { position: absolute; top: .85rem; right: .85rem; width: 44px; height: 44px; border: 1px solid var(--an-ouro-suave); border-radius: 50%; background: var(--an-marfim); color: var(--choc); font: 300 1.7rem/1 var(--sans); cursor: pointer; }
+.tema-ano-novo .an-abertura button:focus-visible { outline: 3px solid var(--an-ouro); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .tema-ano-novo .an-cartao { animation: an-surgir .5s ease both; } }
+@keyframes an-surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* 7. WhatsApp sem verde durante o tema (pedido do GL): marrom da marca com aro dourado. */
+.tema-ano-novo .contact-float-icon { background: var(--brown); border-color: var(--an-ouro); color: var(--an-marfim); box-shadow: 0 4px 20px #3a2a2055; }
+.tema-ano-novo .contact-float-icon::after { border-color: var(--an-ouro); }
+.tema-ano-novo .contact-float-label { color: var(--choc); }
+.tema-ano-novo .contact-float-link:focus-visible { outline-color: var(--choc); }
+.tema-ano-novo .vip-invite-emblem > .ico { color: var(--brown); }
